@@ -1,0 +1,171 @@
+.payment-calendar {
+  margin-bottom: 2rem;
+}
+
+.payment-calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.payment-calendar-header .summary-panel-title {
+  margin: 0;
+}
+
+.payment-calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.payment-calendar-nav-btn {
+  padding: 0.35rem 0.6rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.payment-calendar-nav-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--primary);
+}
+
+.payment-calendar-month-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 10rem;
+  text-align: center;
+}
+
+.payment-calendar-grid-wrap {
+  overflow-x: auto;
+}
+
+.payment-calendar-grid {
+  width: 100%;
+  min-width: 280px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.payment-calendar-day-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.payment-calendar-cell {
+  padding: 0.2rem;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+}
+
+.payment-calendar-cell--empty {
+  background: var(--bg-base);
+  border-color: var(--border);
+}
+
+.payment-calendar-day-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  position: relative;
+}
+
+.payment-calendar-cell--today .payment-calendar-day-inner {
+  background: var(--primary);
+  color: var(--bg-base);
+}
+
+.payment-calendar-cell--has-due .payment-calendar-day-inner {
+  font-weight: 600;
+}
+
+.payment-calendar-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.payment-calendar-cell--today .payment-calendar-dot {
+  background: var(--bg-base);
+}
+
+/* Tooltip on hover */
+.payment-calendar-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  z-index: 20;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 180px;
+  max-width: 260px;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+}
+
+.payment-calendar-cell:hover .payment-calendar-tooltip,
+.payment-calendar-cell:focus-within .payment-calendar-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+.payment-calendar-tooltip-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.payment-calendar-tooltip-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.payment-calendar-tooltip-list li {
+  margin-bottom: 0.15rem;
+}
+
+.payment-calendar-tooltip-list li:last-child {
+  margin-bottom: 0;
+}

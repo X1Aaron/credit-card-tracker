@@ -1,0 +1,302 @@
+/* Payoff Simulator — matches Credit Cards page layout and design tokens */
+.payoff-page {
+  padding: 0;
+  max-width: 100%;
+}
+
+.payoff-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.payoff-page-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* Reuse summary-panel look (same as Credit Cards) */
+.summary-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-panel-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem 0;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+  display: block;
+}
+
+.summary-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-value.balance {
+  color: var(--danger);
+}
+
+/* Reuse view-mode-tabs (same as Credit Cards) */
+.view-mode-tabs {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.view-mode-tab {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.view-mode-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.view-mode-tab--active {
+  color: var(--primary);
+  background: var(--bg-elevated);
+}
+
+/* Payoff-specific controls */
+.payoff-controls-panel .summary-panel-title {
+  margin-bottom: 1rem;
+}
+
+.payoff-mode-row {
+  margin-bottom: 1rem;
+}
+
+.payoff-strategy-row {
+  margin-bottom: 1rem;
+}
+
+.payoff-strategy-row .view-mode-tabs {
+  margin-bottom: 0.35rem;
+}
+
+.payoff-strategy-tabs .view-mode-tab {
+  padding: 0.4rem 0.75rem;
+}
+
+.payoff-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.payoff-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0.35rem 0 0;
+  line-height: 1.4;
+}
+
+.payoff-card-select-row {
+  margin-bottom: 1rem;
+}
+
+.payoff-select {
+  width: 100%;
+  max-width: 380px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.payoff-payment-row {
+  margin-top: 0.25rem;
+}
+
+.payoff-payment-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.payoff-slider {
+  flex: 1;
+  min-width: 160px;
+  height: 8px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.payoff-payment-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  min-width: 6.5rem;
+}
+
+.payoff-currency {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.payoff-payment-input {
+  flex: 1;
+  min-width: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.payoff-payment-input:focus {
+  outline: none;
+}
+
+.payoff-per-mo {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.payoff-empty-state {
+  text-align: center;
+}
+
+.payoff-empty-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.payoff-summary-section {
+  margin-bottom: 2rem;
+}
+
+.payoff-summary-cards {
+  margin-bottom: 0;
+}
+
+.payoff-table-section .summary-panel-title {
+  margin-bottom: 1rem;
+}
+
+/* Table — same as cards-table */
+.cards-table-wrap {
+  overflow-x: auto;
+}
+
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cards-table th,
+.cards-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.cards-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  white-space: nowrap;
+}
+
+.cards-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cards-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cards-table-cell {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.cards-table-cell--name {
+  font-weight: 600;
+}
+
+.cards-table-cell--balance {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .payoff-payment-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payoff-slider {
+    min-width: 100%;
+  }
+
+  .payoff-summary-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}

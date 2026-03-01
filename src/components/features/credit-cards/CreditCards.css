@@ -1,0 +1,1814 @@
+/* Credit Cards — modern layout */
+/* Type scale: 0.75rem (xs), 0.875rem (sm), 1rem (base), 1.125rem (md), 1.25rem (lg), 1.375rem (xl). Weights: 400, 500, 600, 700. */
+.credit-cards-page {
+  padding: 0;
+  max-width: 100%;
+}
+
+.credit-cards-section {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Page header */
+.credit-cards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.credit-cards-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.add-card-btn {
+  background: var(--primary);
+  color: #0f172a;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 12px rgba(45, 212, 191, 0.3);
+}
+
+.add-card-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.4);
+}
+
+.add-card-btn:active {
+  transform: translateY(0);
+}
+
+.credit-cards-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.export-btn,
+.import-btn {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+.export-btn:hover,
+.import-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.export-import-label {
+  cursor: pointer;
+  margin: 0;
+}
+
+.export-import-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.import-btn {
+  display: inline-block;
+}
+
+/* Total credit utilization — inside overview panel */
+.overview-utilization {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.overview-utilization .total-utilization-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.overview-utilization .total-utilization-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.overview-utilization .total-utilization-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-utilization .total-utilization-empty {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.total-utilization-track {
+  min-height: 10px;
+  height: 10px;
+  background: var(--bg-elevated);
+  border-radius: 5px;
+  overflow: hidden;
+  display: block;
+}
+
+.total-utilization-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.total-utilization-fill--empty {
+  background: transparent;
+}
+
+/* Top summary panel */
+.summary-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-panel-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem 0;
+}
+
+.summary-panel .summary-cards {
+  margin-bottom: 0;
+}
+
+/* Summary cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.summary-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-value.balance {
+  color: var(--danger);
+}
+
+.summary-sublabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Summary utilization card + bar */
+.summary-card-util .util-bar-wrap {
+  margin-top: 0.5rem;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.summary-card-util .util-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-group-checkbox .form-hint {
+  margin-top: 0.25rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  font-family: var(--font-sans);
+}
+
+/* Emoji picker field */
+.emoji-picker-field {
+  position: relative;
+}
+
+.emoji-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.emoji-picker-trigger:hover {
+  border-color: var(--border-focus);
+}
+
+.emoji-picker-trigger:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.emoji-picker-trigger-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.emoji-picker-trigger-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.emoji-picker-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+  z-index: 50;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.emoji-picker-dropdown .EmojiPickerReact {
+  --epr-bg-color: var(--bg-surface);
+  --epr-category-icon-bg-color: var(--bg-elevated);
+  --epr-hover-bg-color: var(--bg-elevated);
+  --epr-active-category-indicator-color: var(--primary);
+  --epr-search-input-bg-color: var(--bg-base);
+  --epr-search-input-text-color: var(--text-primary);
+  --epr-search-input-placeholder-color: var(--text-muted);
+  --epr-search-border-color: var(--border);
+}
+
+/* Add/Edit form — modal popup */
+.add-card-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.add-card-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.add-card-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.add-card-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.add-card-form-header h3,
+.add-card-form h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+}
+
+.add-card-modal-close {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.add-card-modal-close:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.add-card-form form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.add-card-form form .form-group-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .add-card-form form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"] {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.form-group select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form-actions-right {
+  display: flex;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.delete-btn-inline {
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--danger);
+  background: var(--danger-light);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn-inline:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.save-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.save-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: var(--border);
+  border-color: var(--text-muted);
+}
+
+/* Per-card credit used bar (inside expanded details) */
+/* Credit used bar when always visible (below overview row) */
+.credit-used-bar-always {
+  padding: 0 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-base);
+}
+
+.credit-card-details .credit-used-bar-wrap {
+  padding: 0 0 1rem;
+  margin-top: 0;
+}
+
+.credit-used-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.credit-used-bar-always .util-bar-wrap {
+  margin-top: 0.25rem;
+}
+
+.credit-used-bar-always .credit-used-bar-label + .util-bar-wrap {
+  margin-top: 0;
+}
+
+.credit-used-bar-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.credit-used-bar-empty {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.util-bar--empty {
+  min-width: 0;
+  background: transparent;
+}
+
+.util-bar-wrap {
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.util-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.util-bar-card {
+  min-width: 2%;
+  background: var(--primary);
+}
+
+/* Overview section + list */
+.cards-overview-section {
+  margin-bottom: 0.5rem;
+}
+
+.cards-overview-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.overview-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cards-view-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.view-mode-tabs {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.view-mode-tab {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.view-mode-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.view-mode-tab--active {
+  color: var(--primary);
+  background: var(--bg-elevated);
+}
+
+.sort-by-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.sort-by-text {
+  font-weight: 500;
+}
+
+.sort-by-select {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Table view */
+.cards-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cards-table th,
+.cards-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.cards-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  white-space: nowrap;
+}
+
+.cards-table-sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cards-table-sort-trigger:hover {
+  color: var(--text-primary);
+}
+
+.cards-table-sort-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.cards-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cards-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cards-table-cell {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.cards-table-cell--name {
+  font-weight: 600;
+}
+
+.cards-table-cell--balance {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.cards-table-cell--actions {
+  width: 1%;
+  white-space: nowrap;
+  padding-right: 0.5rem;
+}
+
+.card-action-trigger--table {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.card-action-trigger--table:hover {
+  background: var(--bg-elevated);
+  color: var(--primary);
+}
+
+.card-action-trigger--table .card-action-pencil {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cards-table-row--zero .cards-table-cell {
+  opacity: 0.7;
+}
+
+.cards-table-cell--credit-used {
+  min-width: 140px;
+}
+
+.cards-table-util-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cards-table-util-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cards-table-util-fill {
+  height: 100%;
+  width: calc(var(--util-pct, 0) * 1%);
+  border-radius: 3px;
+  background: var(--primary);
+  transition: width 0.3s ease, background 0.2s ease;
+}
+
+.cards-table-util-wrap[data-util-level="warning"] .cards-table-util-fill {
+  background: var(--warning);
+}
+
+.cards-table-util-wrap[data-util-level="danger"] .cards-table-util-fill {
+  background: var(--danger);
+}
+
+.cards-table-util-text {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.card-due-overview {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--warning);
+  margin-right: 0.5rem;
+}
+
+/* Dynamic grid: as many cards per row as fit (each card ~323px wide) */
+.credit-cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(323px, 1fr));
+  gap: 1.25rem;
+}
+
+.credit-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: visible;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+/*
+ * Physical credit card size — ISO/IEC 7810 ID-1: 85.60 mm × 53.98 mm
+ * At 96dpi: 85.6*(96/25.4) ≈ 323px, 53.98*(96/25.4) ≈ 204px
+ * Using pixels so the card renders at true credit-card size.
+ */
+.credit-card--physical {
+  padding: 0;
+  width: 323px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  box-shadow: none;
+}
+
+/* Flippable card: click to show back (details). Height = real card proportion (ISO ID-1). */
+.credit-card--flippable {
+  cursor: pointer;
+  perspective: 1000px;
+  aspect-ratio: 323 / 204;
+}
+
+.credit-card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.credit-card--flipped .credit-card-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.credit-card-face--front,
+.credit-card-face--back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.credit-card-face--front {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.credit-card-face--back {
+  transform: rotateY(180deg);
+  z-index: 0;
+}
+
+.credit-card-face {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: rgba(241, 245, 249, 0.95);
+}
+
+.credit-card--zero-balance .credit-card-plastic {
+  opacity: 0.9;
+}
+
+/* On front face, plastic fills the card so height matches real ID-1 proportion */
+.credit-card-face--front .credit-card-plastic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Plastic part — credit card proportion (323:204 = 85.6mm:53.98mm) when not in front face */
+.credit-card-plastic {
+  width: 100%;
+  aspect-ratio: 323 / 204;
+  min-height: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 28%),
+    linear-gradient(145deg, #1e3a5f 0%, #152a45 25%, #0f172a 55%, #0c1324 100%);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem 0.5rem;
+  overflow: hidden;
+}
+
+.credit-card-face-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.credit-card-number {
+  flex-shrink: 0;
+  padding: 0.25rem 0 0;
+}
+
+.credit-card-face-bottom {
+  flex-shrink: 0;
+  padding: 0.25rem 0 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* EMV-style chip: gold with diagonal “contact” lines */
+.credit-card-chip {
+  width: 20px;
+  height: 15px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 3px
+    ),
+    linear-gradient(160deg, #e8c547 0%, #c9a227 30%, #9a7b1a 70%, #b8962e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Hologram / contactless-style stripe */
+.credit-card-logo-stripe {
+  width: 32px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 200, 100, 0.25) 0%,
+    rgba(255, 255, 255, 0.35) 25%,
+    rgba(150, 220, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    rgba(255, 180, 150, 0.2) 100%
+  );
+  flex-shrink: 0;
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.credit-card-logo-stripe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Embossed card number */
+.credit-card-number {
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  opacity: 0.98;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15),
+    0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.credit-card-face-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.credit-card-valid-label {
+  font-size: 0.35rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  margin-bottom: 0.0625rem;
+  text-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.12), 0 -0.5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.credit-card-name {
+  font-size: 0.4375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.98;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12),
+    0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.credit-card-valid-thru {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.credit-card-valid-value {
+  font-size: 0.4375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 -0.5px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Tap hint on front — overlay at bottom so card keeps real proportions */
+.credit-card-face--front .credit-card-tap-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.5);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+  pointer-events: none;
+}
+
+.credit-card-tap-hint {
+  flex-shrink: 0;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.55);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Back face content */
+.credit-card-back-content {
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.35rem;
+  background: linear-gradient(180deg, #1e3a5f 0%, #152a45 40%, #0f172a 100%);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.credit-card-back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.credit-card-back-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(241, 245, 249, 0.95);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.credit-card-back-content .card-actions {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.credit-card-back-content .credit-card-detail-balance {
+  margin: 0.1rem 0 0;
+}
+
+.credit-card-back-tap-hint {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.5);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.credit-card-face .card-actions {
+  margin: -0.2rem -0.2rem 0 0;
+  flex-shrink: 0;
+}
+
+.card-action-trigger--on-card {
+  color: rgba(241, 245, 249, 0.75);
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.card-action-trigger--on-card:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.credit-card-face .card-action-pencil {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+/* Details section — very compact strip so total height ≈ one card + thin bar */
+.credit-card-details-section {
+  padding: 0.2rem 0.5rem 0.35rem;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.credit-card-detail-balance {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f1f5f9;
+  line-height: 1.1;
+}
+
+.credit-card-detail-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.05rem 0.75rem;
+  margin: 0;
+  font-size: 0.5rem;
+}
+
+.credit-card-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.credit-card-detail-row dt {
+  margin: 0;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.credit-card-detail-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(241, 245, 249, 0.95);
+  text-align: right;
+}
+
+.card-util-bar-wrap--on-card {
+  margin: 0;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+
+.card-util-bar-wrap--on-card .card-util-bar-track {
+  height: 2px;
+  margin-bottom: 0.1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+}
+
+.card-util-bar-wrap--on-card .card-util-bar-fill {
+  border-radius: 1px;
+}
+
+.card-util-bar-wrap--on-card .card-credit-used-line {
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.card-util-bar-wrap--on-card .card-credit-used-label,
+.card-util-bar-wrap--on-card .card-credit-used-value {
+  font-size: 0.45rem;
+  color: rgba(241, 245, 249, 0.75);
+}
+
+.card-util-bar-wrap--on-card .card-credit-used-pct {
+  color: rgba(241, 245, 249, 0.55);
+}
+
+/* Zero balance — grayed out */
+.credit-card--zero-balance {
+  opacity: 0.6;
+}
+
+.credit-card--zero-balance .credit-card-overview {
+  border-left-color: var(--text-muted);
+}
+
+.credit-card.is-expanded {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-focus);
+}
+
+/* Overview row (always visible, clickable) */
+.credit-card-overview {
+  width: 100%;
+  background: var(--bg-surface);
+  border-left: 4px solid var(--primary);
+  padding: 0.75rem 1.25rem 0.75rem;
+}
+
+.card-overview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Utilization bar + credit used (inside header, same block) */
+.card-util-bar-wrap {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-util-bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.375rem;
+}
+
+.card-util-bar-fill {
+  height: 100%;
+  width: calc(var(--util-pct, 0) * 1%);
+  border-radius: 3px;
+  background: var(--primary);
+  transition: width 0.3s ease, background 0.2s ease;
+}
+
+.card-util-bar-wrap[data-util-level="warning"] .card-util-bar-fill {
+  background: var(--warning);
+}
+
+.card-util-bar-wrap[data-util-level="danger"] .card-util-bar-fill {
+  background: var(--danger);
+}
+
+.card-util-bar-wrap .card-credit-used-line {
+  border-top: none;
+  padding: 0 0 0.125rem;
+  background: transparent;
+}
+
+.card-overview-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.card-overview-right .card-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.card-action-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.card-action-trigger:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.card-action-trigger[aria-expanded="true"] {
+  background: var(--bg-elevated);
+  color: var(--primary);
+}
+
+.card-action-pencil {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.card-action-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.25rem;
+  min-width: 8rem;
+  padding: 0.25rem 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.card-action-menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.card-action-menu-item:hover {
+  background: var(--bg-base);
+}
+
+.card-action-menu-item--edit:hover {
+  color: var(--primary);
+}
+
+.card-action-menu-item--delete {
+  color: var(--danger);
+}
+
+.card-action-menu-item--delete:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* Credit used line (inside header when limit set) */
+.card-credit-used-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  font-size: 0.875rem;
+  background: transparent;
+}
+
+.card-credit-used-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-credit-used-value {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.card-credit-used-pct {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.credit-card-overview .card-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  margin-right: 0.75rem;
+}
+
+.credit-card-overview .card-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-logo-emoji .card-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.card-network-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.card-network-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.credit-card-overview .card-logo .card-network-icon {
+  flex-shrink: 0;
+}
+
+.credit-card-overview .card-logo-initial {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.credit-card-overview .card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+/* Card header: name · Last 4 · APR · Min · Limit · Due (when set); balance on right (wraps so all visible) */
+.card-info--one-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-header-field-inline--due .card-header-field-value {
+  color: var(--warning);
+}
+
+.card-info--one-line .card-name {
+  margin-right: 0.25rem;
+}
+
+.card-header-sep {
+  color: var(--text-muted);
+  font-weight: 500;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.card-header-field-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.card-header-field-inline .card-header-field-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-header-field-inline .card-header-field-value {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-overview-row .card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.card-overview-row .card-last-four {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-header-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.card-header-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.card-header-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.card-header-field-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-overview-row .card-meta {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.card-meta-sep {
+  opacity: 0.8;
+}
+
+.card-overview-row .card-balance-overview {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.credit-card.is-expanded .card-chevron {
+  transform: rotate(0deg);
+}
+
+/* Expanded details panel */
+.credit-card-details {
+  padding: 0 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-base);
+}
+
+.credit-card-details[hidden] {
+  display: none;
+}
+
+.card-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0 0.5rem;
+}
+
+.card-details-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.card-details-meta span {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.card-details h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.card-details p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.card-balance {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-rate {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.card-min-payment {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .credit-cards-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .credit-card-overview {
+    flex-wrap: wrap;
+  }
+
+  .card-overview-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .card-details-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
